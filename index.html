@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中2英語 クラス報告・相談投稿</title>
+    <style>
+      :root {
+        --background: #f6f4ef;
+        --surface: #ffffff;
+        --surface-soft: #f9faf8;
+        --text: #20231f;
+        --muted: #62685f;
+        --line: #d9ddd3;
+        --accent: #0f766e;
+        --accent-strong: #0b5751;
+        --warn: #b45309;
+        --danger: #9f1239;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family:
+          "Hiragino Sans", "Yu Gothic", "YuGothic", system-ui, -apple-system,
+          BlinkMacSystemFont, sans-serif;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.58;
+      }
+
+      .shell {
+        width: min(960px, 100%);
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--accent-strong);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 0;
+        font-size: clamp(1.8rem, 3vw, 2.7rem);
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin-bottom: 4px;
+        font-size: 1.1rem;
+      }
+
+      .tabs,
+      .row,
+      .actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .tabs {
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .tab,
+      .primary,
+      .secondary,
+      .ghost {
+        min-height: 42px;
+        border-radius: 8px;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        font-weight: 700;
+      }
+
+      .tab {
+        background: var(--surface);
+        border-color: var(--line);
+        color: var(--accent-strong);
+      }
+
+      .tab.active,
+      .primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .secondary {
+        background: #123c3a;
+        color: #fff;
+      }
+
+      .ghost {
+        background: transparent;
+        color: var(--accent-strong);
+        border-color: var(--line);
+      }
+
+      .panel,
+      .notice,
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      .notice {
+        margin-bottom: 12px;
+      }
+
+      .notice.success {
+        border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
+      }
+
+      .notice.error {
+        border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+        color: var(--danger);
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--text);
+        padding: 10px 11px;
+      }
+
+      textarea {
+        min-height: 112px;
+        resize: vertical;
+        line-height: 1.65;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.7;
+      }
+
+      .repeatable {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .output {
+        min-height: 360px;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.85rem;
+      }
+
+      .list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .card {
+        display: grid;
+        gap: 8px;
+        background: var(--surface-soft);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        width: fit-content;
+        border-radius: 999px;
+        background: #e8f4f1;
+        color: var(--accent-strong);
+        padding: 2px 8px;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      @media (max-width: 760px) {
+        .shell {
+          padding: 16px;
+        }
+
+        .header,
+        .row,
+        .actions,
+        .repeatable {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Phase 1</p>
+          <h1>中2英語 クラス報告・相談投稿</h1>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="画面切替">
+        <button class="tab active" data-view-button="submit" type="button">新規投稿</button>
+        <button class="tab" data-view-button="edit" type="button">投稿を編集</button>
+        <button class="tab" data-view-button="admin" type="button">主任用出力</button>
+      </nav>
+
+      <div id="message" class="notice hidden"></div>
+
+      <section id="view-submit" class="panel stack">
+        <div>
+          <h2>投稿フォーム</h2>
+          <p class="muted">学年主任に共有したいこと以外は必須である。投稿後も，編集URLまたはPINで修正できる。</p>
+        </div>
+        <form id="submit-form" class="stack">
+          <div class="row">
+            <label>
+              アクセスキー
+              <input id="submit-access-key" required autocomplete="off" placeholder="主任から共有されたキー" />
+            </label>
+            <label>
+              編集用PIN
+              <input id="submit-edit-pin" required minlength="4" autocomplete="off" placeholder="4文字以上" />
+            </label>
+          </div>
+          <div data-fields="submit"></div>
+          <button class="primary" type="submit">投稿する</button>
+        </form>
+        <div id="edit-url-box" class="notice success hidden">
+          <strong>投稿を保存しました。</strong>
+          <p class="muted">編集URLを控えておくとすぐ修正できる。なくした場合も，講師フルネーム・担当クラス・編集用PINで編集できる。</p>
+          <label>
+            編集URL
+            <input id="edit-url" readonly />
+          </label>
+          <button class="secondary" id="copy-edit-url" type="button">編集URLをコピー</button>
+        </div>
+      </section>
+
+      <section id="view-edit" class="panel stack hidden">
+        <div>
+          <h2>投稿を編集</h2>
+          <p class="muted">編集URLで開いた場合は自動で読み込む。URLがない場合は，講師フルネーム・担当クラス・編集用PINで検索する。</p>
+        </div>
+        <form id="find-form" class="stack">
+          <label>
+            アクセスキー
+            <input id="find-access-key" autocomplete="off" />
+          </label>
+          <div class="row">
+            <label>
+              講師フルネーム
+              <input id="find-display-name" placeholder="例：飯島 翼" />
+            </label>
+            <label>
+              担当クラス
+              <input id="find-class-label" placeholder="例：中2英語A" />
+            </label>
+          </div>
+          <label>
+            編集用PIN
+            <input id="find-edit-pin" autocomplete="off" />
+          </label>
+          <button class="primary" type="submit">投稿を開く</button>
+        </form>
+        <form id="edit-form" class="stack hidden">
+          <div data-fields="edit"></div>
+          <button class="primary" type="submit">更新する</button>
+        </form>
+      </section>
+
+      <section id="view-admin" class="panel stack hidden">
+        <div>
+          <h2>主任用 投稿データ出力</h2>
+          <p class="muted">管理キーで投稿一覧を取得し，Phase1.5でCodex等に渡すMarkdown/JSONを出力する。</p>
+        </div>
+        <form id="admin-form" class="stack">
+          <label>
+            管理キー
+            <input id="admin-key" required autocomplete="off" />
+          </label>
+          <button class="primary" type="submit">読み込む</button>
+        </form>
+        <div class="actions">
+          <button class="secondary" id="copy-markdown" type="button">Markdownをコピー</button>
+          <button class="ghost" id="download-markdown" type="button">Markdownを保存</button>
+          <button class="ghost" id="download-json" type="button">JSONを保存</button>
+        </div>
+        <div id="admin-list" class="list"></div>
+        <label>
+          Markdown
+          <textarea id="admin-output" class="output" readonly></textarea>
+        </label>
+      </section>
+    </main>
+
+    <script>
+      const SUPABASE_URL = "https://nzdevztazrhpzcwgkqjv.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_DtIbJ-VQmvSXUVSNh2royg_NItPB8fd";
+      const TEACHER_TYPES = ["新人", "2年目", "3年目", "4年目", "5年目以上"];
+      let editMode = { type: "", token: "", accessKey: "", editPin: "", lookupDisplayName: "", lookupClassLabel: "" };
+      let adminSubmissions = [];
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+      const rpc = async (name, body) => {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            authorization: `Bearer ${SUPABASE_KEY}`,
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) {
+          throw new Error(await response.text());
+        }
+        return response.json();
+      };
+
+      const showMessage = (text, type = "success") => {
+        const box = $("#message");
+        box.textContent = text;
+        box.className = `notice ${type}`;
+        box.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const hideMessage = () => {
+        $("#message").classList.add("hidden");
+      };
+
+      const showView = (name) => {
+        ["submit", "edit", "admin"].forEach((view) => {
+          $(`#view-${view}`).classList.toggle("hidden", view !== name);
+          $(`[data-view-button="${view}"]`).classList.toggle("active", view === name);
+        });
+        hideMessage();
+      };
+
+      const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;",
+      })[char]);
+
+      const fieldTemplate = (scope) => `
+        <div class="row">
+          <label>
+            講師フルネーム
+            <input data-field="${scope}:displayName" required placeholder="例：飯島 翼" />
+          </label>
+          <label>
+            講師区分
+            <select data-field="${scope}:teacherType" required>
+              ${TEACHER_TYPES.map((type) => `<option value="${type}">${type}</option>`).join("")}
+            </select>
+          </label>
+        </div>
+        <label>
+          担当クラス
+          <input data-field="${scope}:classLabel" required placeholder="例：中2英語A" />
+        </label>
+        <label>
+          クラス現状報告
+          <textarea data-field="${scope}:classReport" required placeholder="進度，雰囲気，宿題状況，テスト状況など。"></textarea>
+        </label>
+        <div class="stack">
+          <div>
+            <h3>困っていること・相談したいこと</h3>
+            <p class="muted">複数ある場合は項目を追加する。</p>
+          </div>
+          <div data-concerns="${scope}" class="stack"></div>
+          <button class="secondary" data-add-concern="${scope}" type="button">項目を追加</button>
+        </div>
+        <label>
+          うまくいっている・工夫していること
+          <textarea data-field="${scope}:goodPractice" required placeholder="共有したい実践例があれば書く。"></textarea>
+        </label>
+        <label>
+          学年主任に共有したいこと
+          <textarea data-field="${scope}:noteToChief" placeholder="議題化しなくても共有しておきたいこと。"></textarea>
+        </label>
+      `;
+
+      const concernRow = (scope, value = "") => {
+        const count = $$(`[data-concerns="${scope}"] textarea`).length + 1;
+        const row = document.createElement("div");
+        row.className = "repeatable";
+        row.innerHTML = `
+          <label>
+            項目${count}
+            <textarea required placeholder="困っていること，判断に迷うこと，相談したいことを書く。"></textarea>
+          </label>
+          <button class="ghost" type="button">削除</button>
+        `;
+        row.querySelector("textarea").value = value;
+        row.querySelector("button").addEventListener("click", () => {
+          const rows = $$(`[data-concerns="${scope}"] .repeatable`);
+          if (rows.length > 1) row.remove();
+        });
+        return row;
+      };
+
+      const setupFields = (scope) => {
+        $(`[data-fields="${scope}"]`).innerHTML = fieldTemplate(scope);
+        $(`[data-add-concern="${scope}"]`).addEventListener("click", () => {
+          $(`[data-concerns="${scope}"]`).appendChild(concernRow(scope));
+        });
+        $(`[data-concerns="${scope}"]`).appendChild(concernRow(scope));
+      };
+
+      const getDraft = (scope) => ({
+        displayName: $(`[data-field="${scope}:displayName"]`).value.trim(),
+        teacherType: $(`[data-field="${scope}:teacherType"]`).value,
+        classLabel: $(`[data-field="${scope}:classLabel"]`).value.trim(),
+        classReport: $(`[data-field="${scope}:classReport"]`).value.trim(),
+        concernItems: $$(`[data-concerns="${scope}"] textarea`).map((item) => item.value.trim()).filter(Boolean),
+        goodPractice: $(`[data-field="${scope}:goodPractice"]`).value.trim(),
+        noteToChief: $(`[data-field="${scope}:noteToChief"]`).value.trim(),
+      });
+
+      const setDraft = (scope, draft) => {
+        $(`[data-field="${scope}:displayName"]`).value = draft.displayName || "";
+        $(`[data-field="${scope}:teacherType"]`).value = draft.teacherType || "新人";
+        $(`[data-field="${scope}:classLabel"]`).value = draft.classLabel || "";
+        $(`[data-field="${scope}:classReport"]`).value = draft.classReport || "";
+        $(`[data-field="${scope}:goodPractice"]`).value = draft.goodPractice || "";
+        $(`[data-field="${scope}:noteToChief"]`).value = draft.noteToChief || "";
+        const box = $(`[data-concerns="${scope}"]`);
+        box.innerHTML = "";
+        (draft.concernItems && draft.concernItems.length ? draft.concernItems : [""]).forEach((item) => {
+          box.appendChild(concernRow(scope, item));
+        });
+      };
+
+      const validateDraft = (draft) => {
+        if (!draft.displayName || !draft.classLabel || !draft.classReport || !draft.goodPractice) return false;
+        return draft.concernItems.length > 0 && draft.concernItems.every(Boolean);
+      };
+
+      const markdownFor = (submissions) => {
+        const body = submissions.map((submission, index) => {
+          const concerns = submission.concernItems.map((item, itemIndex) => `${itemIndex + 1}. ${item}`).join("\n");
+          return `## ${index + 1}. ${submission.displayName}
+
+- 講師区分：${submission.teacherType}
+- 担当クラス：${submission.classLabel}
+- 投稿日：${new Date(submission.createdAt).toLocaleString("ja-JP")}
+
+### 現状のクラス報告
+
+${submission.classReport}
+
+### 困っていること・相談したいこと
+
+${concerns}
+
+### うまくいっている・工夫していること
+
+${submission.goodPractice}
+
+### 学年主任に共有したいこと
+
+${submission.noteToChief || "特になし"}`;
+        }).join("\n\n");
+        return `# 中2英語 講師総会 Phase 1 投稿データ
+
+作成日：${new Date().toLocaleString("ja-JP")}
+投稿数：${submissions.length}件
+
+## Codex等に依頼するときの観点
+
+- 内容が重複している相談を束ね，Phase 2で回答しやすい論点に整理する。
+- 新人講師の困りごとと，2年目以上にも共通する運営課題を分ける。
+- 当日扱うべき論点，事前助言で解決できそうな論点，主任判断でよい論点を分ける。
+- 各論点について「答えてほしい問い」を1文で作る。
+
+${body || "## 投稿なし\n\nまだPhase 1投稿はない。"}`;
+      };
+
+      const download = (value, filename, type) => {
+        const blob = new Blob([value], { type });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = filename;
+        anchor.click();
+        URL.revokeObjectURL(url);
+      };
+
+      setupFields("submit");
+      setupFields("edit");
+
+      $$("[data-view-button]").forEach((button) => {
+        button.addEventListener("click", () => showView(button.dataset.viewButton));
+      });
+
+      $("#submit-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const draft = getDraft("submit");
+        const editPin = $("#submit-edit-pin").value.trim();
+        if (!validateDraft(draft) || editPin.length < 4) {
+          showMessage("必須項目と4文字以上の編集用PINを確認してください。", "error");
+          return;
+        }
+        try {
+          const result = await rpc("teacher_phase1_submit", {
+            p_access_key: $("#submit-access-key").value.trim(),
+            p_display_name: draft.displayName,
+            p_teacher_type: draft.teacherType,
+            p_class_label: draft.classLabel,
+            p_edit_pin: editPin,
+            p_class_report: draft.classReport,
+            p_concern_items: draft.concernItems,
+            p_good_practice: draft.goodPractice,
+            p_note_to_chief: draft.noteToChief,
+          });
+          const editUrl = `${location.origin}${location.pathname}?token=${result.editToken}#edit`;
+          $("#edit-url").value = editUrl;
+          $("#edit-url-box").classList.remove("hidden");
+          $("#submit-form").reset();
+          setDraft("submit", { concernItems: [""] });
+          showMessage("投稿を保存しました。");
+        } catch (error) {
+          showMessage("保存できませんでした。アクセスキーや入力内容を確認してください。", "error");
+        }
+      });
+
+      $("#copy-edit-url").addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("#edit-url").value);
+        showMessage("編集URLをコピーしました。");
+      });
+
+      $("#find-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const submission = await rpc("teacher_phase1_find_by_pin", {
+            p_access_key: $("#find-access-key").value.trim(),
+            p_display_name: $("#find-display-name").value.trim(),
+            p_class_label: $("#find-class-label").value.trim(),
+            p_edit_pin: $("#find-edit-pin").value.trim(),
+          });
+          if (!submission) {
+            showMessage("該当する投稿が見つかりません。", "error");
+            return;
+          }
+          setDraft("edit", submission);
+          editMode = {
+            type: "pin",
+            token: "",
+            accessKey: $("#find-access-key").value.trim(),
+            editPin: $("#find-edit-pin").value.trim(),
+            lookupDisplayName: submission.displayName,
+            lookupClassLabel: submission.classLabel,
+          };
+          $("#edit-form").classList.remove("hidden");
+          showMessage("投稿を読み込みました。");
+        } catch (error) {
+          showMessage("投稿を読み込めませんでした。アクセスキーやPINを確認してください。", "error");
+        }
+      });
+
+      $("#edit-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const draft = getDraft("edit");
+        if (!validateDraft(draft)) {
+          showMessage("必須項目を確認してください。", "error");
+          return;
+        }
+        try {
+          const submission = editMode.type === "token"
+            ? await rpc("teacher_phase1_update_by_token", {
+                p_edit_token: editMode.token,
+                p_display_name: draft.displayName,
+                p_teacher_type: draft.teacherType,
+                p_class_label: draft.classLabel,
+                p_class_report: draft.classReport,
+                p_concern_items: draft.concernItems,
+                p_good_practice: draft.goodPractice,
+                p_note_to_chief: draft.noteToChief,
+              })
+            : await rpc("teacher_phase1_update_by_pin", {
+                p_access_key: editMode.accessKey,
+                p_lookup_display_name: editMode.lookupDisplayName,
+                p_lookup_class_label: editMode.lookupClassLabel,
+                p_edit_pin: editMode.editPin,
+                p_display_name: draft.displayName,
+                p_teacher_type: draft.teacherType,
+                p_class_label: draft.classLabel,
+                p_class_report: draft.classReport,
+                p_concern_items: draft.concernItems,
+                p_good_practice: draft.goodPractice,
+                p_note_to_chief: draft.noteToChief,
+              });
+          setDraft("edit", submission);
+          editMode.lookupDisplayName = submission.displayName;
+          editMode.lookupClassLabel = submission.classLabel;
+          showMessage("投稿を更新しました。");
+        } catch (error) {
+          showMessage("更新できませんでした。入力内容を確認してください。", "error");
+        }
+      });
+
+      $("#admin-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const submissions = await rpc("teacher_phase1_admin_export", {
+            p_admin_key: $("#admin-key").value.trim(),
+          });
+          if (!submissions) {
+            showMessage("管理キーが正しくありません。", "error");
+            return;
+          }
+          adminSubmissions = submissions;
+          $("#admin-output").value = markdownFor(submissions);
+          $("#admin-list").innerHTML = submissions.map((submission) => `
+            <article class="card">
+              <span class="pill">${escapeHtml(submission.teacherType)}</span>
+              <strong>${escapeHtml(submission.displayName)}・${escapeHtml(submission.classLabel)}</strong>
+              <p>${escapeHtml(submission.classReport)}</p>
+              <ol>${submission.concernItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+            </article>
+          `).join("");
+          showMessage("投稿データを読み込みました。");
+        } catch (error) {
+          showMessage("投稿データを読み込めませんでした。", "error");
+        }
+      });
+
+      $("#copy-markdown").addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("#admin-output").value);
+        showMessage("Markdownをコピーしました。");
+      });
+
+      $("#download-markdown").addEventListener("click", () => {
+        download($("#admin-output").value, "phase1-submissions.md", "text/markdown;charset=utf-8");
+      });
+
+      $("#download-json").addEventListener("click", () => {
+        download(JSON.stringify(adminSubmissions, null, 2), "phase1-submissions.json", "application/json;charset=utf-8");
+      });
+
+      const params = new URLSearchParams(location.search);
+      const token = params.get("token");
+      if (location.hash === "#edit" || token) showView("edit");
+      if (location.hash === "#admin") showView("admin");
+      if (token) {
+        rpc("teacher_phase1_get_by_token", { p_edit_token: token })
+          .then((submission) => {
+            if (!submission) {
+              showMessage("編集URLが正しくないか，投稿が見つかりません。", "error");
+              return;
+            }
+            setDraft("edit", submission);
+            editMode = { type: "token", token, accessKey: "", editPin: "", lookupDisplayName: "", lookupClassLabel: "" };
+            $("#edit-form").classList.remove("hidden");
+            showMessage("投稿を読み込みました。");
+          })
+          .catch(() => showMessage("投稿を読み込めませんでした。", "error"));
+      }
+    </script>
+  </body>
+</html>
